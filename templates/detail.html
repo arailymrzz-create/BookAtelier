@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ book["title"] }} | Book Atelier</title>
+
+    <style>
+
+        * {
+
+            box-sizing: border-box;
+
+        }
+
+        body {
+
+            margin: 0;
+
+            font-family: Georgia, serif;
+
+            background: #f7f3ed;
+
+            color: #3d3028;
+
+        }
+
+        header {
+
+            padding: 25px;
+
+            text-align: center;
+
+            background: #49372d;
+
+            color: white;
+
+        }
+
+        main {
+
+            max-width: 750px;
+
+            margin: 60px auto;
+
+            padding: 35px;
+
+            background: #fffdf9;
+
+            border-radius: 12px;
+
+            border: 1px solid #e7ddd0;
+
+        }
+
+        .category {
+
+            color: #876b54;
+
+        }
+
+        .price {
+
+            font-size: 22px;
+
+            font-weight: bold;
+
+        }
+
+        a {
+
+            display: inline-block;
+
+            margin-top: 20px;
+
+            color: #795b45;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>BOOK ATELIER</h1>
+
+    <p>Your little world of books</p>
+
+</header>
+
+<main>
+
+    <p class="category">{{ book["category"] }}</p>
+
+    <h2>{{ book["title"] }}</h2>
+
+    <p><strong>Автор:</strong> {{ book["author"] }}</p>
+
+    <p>{{ book["description"] }}</p>
+
+    <p class="price">
+
+        {{ "%.0f"|format(book["price"]) }} ₸
+
+    </p>
+
+   <a href="{{ url_for('create_order', book_id=book['id']) }}">
+
+    Оформить заказ
+
+</a> <a href="/">← Вернуться в каталог</a>
+
+</main>
+
+</body>
+
+</html>

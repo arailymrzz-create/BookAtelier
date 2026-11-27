@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Panel | Book Atelier</title>
+
+    <style>
+
+        * {
+
+            box-sizing: border-box;
+
+        }
+
+        body {
+
+            margin: 0;
+
+            padding: 30px 20px;
+
+            font-family: Georgia, serif;
+
+            background: #f7f3ed;
+
+            color: #3d3028;
+
+        }
+
+        .container {
+
+            max-width: 1000px;
+
+            margin: auto;
+
+        }
+
+        h1 {
+
+            text-align: center;
+
+            color: #49372d;
+
+        }
+
+        .panel {
+
+            background: #fffdf9;
+
+            padding: 25px;
+
+            border-radius: 12px;
+
+            margin-top: 25px;
+
+        }
+
+        input {
+
+            display: block;
+
+            width: 100%;
+
+            padding: 12px;
+
+            margin: 10px 0 18px;
+
+            border: 1px solid #d8c8b8;
+
+            border-radius: 6px;
+
+        }
+
+        button {
+
+            padding: 12px 22px;
+
+            background: #795b45;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+        }
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            margin-top: 20px;
+
+        }
+
+        th, td {
+
+            padding: 12px;
+
+            border-bottom: 1px solid #e7ddd0;
+
+            text-align: left;
+
+        }
+
+        .error {
+
+            color: #a33333;
+
+        }
+
+        a {
+
+            color: #795b45;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>BOOK ATELIER — ADMIN PANEL</h1>
+
+    {% if not logged_in %}
+
+    <div class="panel">
+
+        <h2>Вход администратора</h2>
+
+        {% if error %}
+
+            <p class="error">{{ error }}</p>
+
+        {% endif %}
+
+        <form method="POST">
+
+            <label>Пароль:</label>
+
+            <input type="password" name="password" required>
+
+            <button type="submit">Войти</button>
+
+        </form>
+
+    </div>
+
+    {% else %}
+
+    <div class="panel">
+
+        <h2>Заказы покупателей</h2>
+<h2>Добавить новую книгу</h2>
+
+<form method="POST" action="{{ url_for('add_book') }}">
+
+    <label>Название книги:</label>
+
+    <input type="text" name="title" required>
+
+    <label>Автор:</label>
+
+    <input type="text" name="author" required>
+
+    <label>Категория:</label>
+
+    <select name="category" required>
+
+        <option value="Fantasy">Fantasy</option>
+
+        <option value="Classic">Classic</option>
+
+    </select>
+
+    <label>Описание:</label>
+
+    <input type="text" name="description" required>
+
+    <label>Цена (₸):</label>
+
+    <input type="number" name="price" min="1" step="1" required>
+
+    <button type="submit">Добавить книгу</button>
+
+</form>
+        {% if orders %}
+
+        <table>
+
+            <tr>
+
+                <th>Книга</th>
+
+                <th>Имя</th>
+
+                <th>Телефон</th>
+
+                <th>Количество</th>
+
+                <th>Сумма</th>
+
+            </tr>
+
+            {% for order in orders %}
+
+            <tr>
+
+                <td>{{ order["book_title"] }}</td>
+
+                <td>{{ order["customer_name"] }}</td>
+
+                <td>{{ order["phone"] }}</td>
+
+                <td>{{ order["quantity"] }}</td>
+
+                <td>{{ "%.0f"|format(order["total_price"]) }} ₸</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+            <p>Пока заказов нет.</p>
+
+        {% endif %}
+
+        <p><a href="{{ url_for('admin_logout') }}">Выйти из панели</a></p>
+
+        <p><a href="/">Вернуться в магазин</a></p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>
