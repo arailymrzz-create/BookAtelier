@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Оформление заказа | Book Atelier</title>
+
+    <style>
+
+        body {
+
+            margin: 0;
+
+            font-family: Georgia, serif;
+
+            background: #f7f3ed;
+
+            color: #3d3028;
+
+        }
+
+        header {
+
+            padding: 25px;
+
+            text-align: center;
+
+            background: #49372d;
+
+            color: white;
+
+        }
+
+        main {
+
+            max-width: 550px;
+
+            margin: 50px auto;
+
+            padding: 30px;
+
+            background: #fffdf9;
+
+            border-radius: 12px;
+
+        }
+
+        input {
+
+            display: block;
+
+            width: 100%;
+
+            padding: 12px;
+
+            margin: 12px 0 20px;
+
+            border: 1px solid #d8c8b8;
+
+            border-radius: 6px;
+
+            box-sizing: border-box;
+
+        }
+
+        button {
+
+            padding: 13px 25px;
+
+            background: #795b45;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+        }
+
+        a {
+
+            display: block;
+
+            margin-top: 20px;
+
+            color: #795b45;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>BOOK ATELIER</h1>
+
+</header>
+
+<main>
+
+    <h2>Оформление заказа</h2>
+
+    <h3>{{ book["title"] }}</h3>
+
+    <p>Цена за одну книгу: {{ "%.0f"|format(book["price"]) }} ₸</p>
+
+    <form method="POST">
+
+        <label>Ваше имя:</label>
+
+        <input type="text" name="name" required>
+
+        <label>Номер телефона:</label>
+
+        <input type="tel" name="phone" required>
+
+        <label>Количество книг (от 1 до 10):</label>
+
+        <input type="number" name="quantity" min="1" max="10" value="1" required>
+
+        <button type="submit">Оформить заказ</button>
+
+    </form>
+
+    <a href="{{ url_for('book_detail', book_id=book['id']) }}">
+
+        ← Вернуться к книге
+
+    </a>
+
+</main>
+
+</body>
+
+</html>

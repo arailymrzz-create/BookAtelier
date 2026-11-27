@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Заказ оформлен</title>
+
+    <style>
+
+        body {
+
+            background: #f7f3ed;
+
+            color: #3d3028;
+
+            font-family: Georgia, serif;
+
+            text-align: center;
+
+            padding: 80px 20px;
+
+        }
+
+        .box {
+
+            max-width: 550px;
+
+            margin: auto;
+
+            padding: 35px;
+
+            background: #fffdf9;
+
+            border-radius: 12px;
+
+        }
+
+        a {
+
+            color: #795b45;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>Спасибо за заказ!</h1>
+
+    <p>Ваш заказ успешно оформлен, {{ name }}.</p>
+
+    <h2>Итого: {{ "%.0f"|format(total_price) }} ₸</h2>
+
+    <a href="/">Вернуться в каталог</a>
+
+</div>
+
+</body>
+
+</html>
